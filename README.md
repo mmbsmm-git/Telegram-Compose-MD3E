@@ -37,7 +37,7 @@ a separate Compose project.
 
 ## Build
 
-JDK 17, Android SDK 36 (build-tools 36.0.0), Gradle 8.13.
+JDK 17, Android SDK 37 (build-tools 36.0.0), Gradle 9.4.1.
 
 ```bash
 gradle :app:assembleDebug
@@ -51,12 +51,12 @@ wrapper jar if you prefer `./gradlew`.
 
 | | |
 |---|---|
-| AGP | 8.10.1 |
+| AGP | 9.1.1 (内置 Kotlin) |
 | Kotlin | 2.3.20 |
 | Compose BOM | 2026.05.01 |
 | material3 | 1.5.0 |
 | miuix | 0.9.2 |
-| compileSdk / minSdk | 36 / 26 |
+| compileSdk / minSdk | 37 / 26 |
 
 ## Notes
 
