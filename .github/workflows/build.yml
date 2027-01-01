@@ -33,25 +33,35 @@ jobs:
           cache-read-only: false
 
       - name: Set up Android SDK
+        shell: bash
         run: |
-          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
-          if [ ! -x "$SDKMANAGER" ]; then SDKMANAGER="$(command -v sdkmanager)"; fi
-          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
-          "$SDKMANAGER" "platforms;android-37" "build-tools;36.0.0" "platform-tools"
+          set -o pipefail
+          {
+            SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+            if [ ! -x "$SDKMANAGER" ]; then SDKMANAGER="$(command -v sdkmanager)"; fi
+            echo "sdkmanager=$SDKMANAGER  ANDROID_HOME=$ANDROID_HOME"
+            yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+            echo '--- available 36/37 platforms ---'
+            "$SDKMANAGER" --list 2>/dev/null | grep -E 'platforms;android-3[67]' || true
+            "$SDKMANAGER" "platforms;android-37" "build-tools;36.0.0" "platform-tools" || \
+              "$SDKMANAGER" "platforms;android-37.0" "build-tools;36.0.0" "platform-tools"
+          } 2>&1 | tee -a build.log
 
       - name: Assemble debug APK
         id: gradle
         shell: bash
         run: |
           set -o pipefail
-          gradle :app:assembleDebug --stacktrace --no-daemon 2>&1 | tee build.log
+          gradle :app:assembleDebug --stacktrace --no-daemon 2>&1 | tee -a build.log
 
       - name: Upload build log
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: build-log-${{ github.run_number }}
-          path: build.log
+          path: |
+            build.log
+            failure-context.log
           if-no-files-found: ignore
 
       - name: Upload APK
