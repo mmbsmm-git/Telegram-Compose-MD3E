@@ -1,5 +1,5 @@
 [versions]
-agp = "8.10.1"
+agp = "9.1.1"
 kotlin = "2.3.20"
 composeBom = "2026.05.01"
 material3 = "1.5.0"
@@ -27,5 +27,4 @@ miuix-preference = { module = "top.yukonga.miuix.kmp:miuix-preference-android", 
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
