@@ -6,10 +6,10 @@ import androidx.compose.ui.graphics.Color
 object DemoData {
     val chats = listOf(
         ChatItem(1, "收藏的消息", "把配色表存这里", "09:41", 0, 100L, Color(0xFF6E93B8)),
-        ChatItem(2, "TG Compose 开发组", "MD3E 和 Miuix 都能切了", 3, 95L, Color(0xFF7D9A6B)),
-        ChatItem(3, "配色灵感", "奶油蓝 / 樱花粉 / 抹茶绿", 0, 90L, Color(0xFFE0899E)),
-        ChatItem(4, "Android 12+ 莫奈", "壁纸取色已接入", 1, 85L, Color(0xFF4E8FA8)),
-        ChatItem(5, "CI 构建通知", "assembleDebug 通过", 0, 80L, Color(0xFFE8823C)),
+        ChatItem(2, "TG Compose 开发组", "MD3E 和 Miuix 都能切了", "09:12", 3, 95L, Color(0xFF7D9A6B)),
+        ChatItem(3, "配色灵感", "奶油蓝 / 樱花粉 / 抹茶绿", "昨天", 0, 90L, Color(0xFFE0899E)),
+        ChatItem(4, "Android 12+ 莫奈", "壁纸取色已接入", "昨天", 1, 85L, Color(0xFF4E8FA8)),
+        ChatItem(5, "CI 构建通知", "assembleDebug 通过", "周三", 0, 80L, Color(0xFFE8823C)),
     )
 
     fun messages(chatId: Long): List<MessageItem> = when (chatId) {
